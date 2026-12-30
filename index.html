@@ -45,6 +45,17 @@ header .in{height:60px;display:flex;align-items:center;justify-content:space-bet
 .boss{width:100%;height:auto;max-width:330px;justify-self:end}
 .act{grid-column:1/-1;margin-top:26px}
 .fish{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;max-width:440px}
+.fish svg{overflow:visible}
+/* 만드는 중인 게임: 반죽이 노릇해지고, 다 익으면 뒤집혀 다음 판을 굽는다 */
+.bake .body,.bake .heat,.bake .st{transform-box:fill-box;transform-origin:center}
+.bake .heat{opacity:0;animation:heat 1.6s ease-in-out infinite alternate}
+.bake .st{opacity:0;animation:steam 2.4s ease-out infinite}.bake .st:nth-of-type(2){animation-delay:.8s}.bake .st:nth-of-type(3){animation-delay:1.6s}
+.bake .body{animation:flip 7s ease-in-out infinite}.bake .skin{animation:skin 7s linear infinite}.bake .mark{animation:mark 7s linear infinite}
+@keyframes heat{from{opacity:.35;transform:scaleX(.9)}to{opacity:.8;transform:scaleX(1.05)}}
+@keyframes steam{0%{opacity:0;transform:translateY(5px)}35%{opacity:.75}100%{opacity:0;transform:translateY(-7px)}}
+@keyframes flip{0%,86%,100%{transform:none}89%{transform:translateY(1px) scale(1.05,.93)}94%{transform:translateY(-9px) scaleY(.04)}98%{transform:translateY(1px) scale(1.04,.94)}}
+@keyframes skin{0%,8%{fill:#fbe6b4;stroke:#d9a860}65%,93.9%{fill:#e08a35;stroke:#a9520f}94%,100%{fill:#fbe6b4;stroke:#d9a860}}
+@keyframes mark{0%,8%{stroke:#e6bf7d}65%,93.9%{stroke:#a9520f}94%,100%{stroke:#e6bf7d}}
 .fish+p{font-size:15px;font-weight:600;color:var(--soft);margin:8px 0 20px}
 #game{padding-top:20px}
 .cover,.rules img,.shelf img{background:linear-gradient(#2f2f7d,#7a4a9c 45%,#1668a8 60%,#0f5c9c)}
@@ -136,10 +147,10 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:26px 20px;font
 const D=window.ODDZI,$=i=>document.getElementById(i),all=s=>document.querySelectorAll(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const g=D.games[D.now-1],open=x=>!!x.play;
-const fish=on=>`<svg viewBox="0 0 62 40" aria-hidden="true"><path d="M3 20C8 7 22 3 33 6c6 1.7 10 5 13 9l11-9c2-1.5 3 0 2.5 2L56 20l3.5 12c.500 2-.500 3.5-2.5 2l-11-9c-3 4-7 7.3-13 9C22 37 8 33 3 20Z" fill="${on?'#e08a35':'none'}" stroke="${on?'#a9520f':'#aeb9c9'}" stroke-width="2" ${on?'':'stroke-dasharray="4 4"'}/>${on?'<circle cx="15" cy="17" r="2.6" fill="#3b1a06"/><path d="M26 13q4 7 0 14M34 13q4 7 0 14" stroke="#a9520f" stroke-width="2.4" fill="none" stroke-linecap="round"/>':'<path d="M25.5 17a4 4 0 1 1 5.6 3.600c-1.2.600-1.6 1.2-1.6 2.400M29.5 27v.100" stroke="#8d9ab0" stroke-width="2.6" fill="none" stroke-linecap="round"/>'}</svg>`;
+const fish=(on,bake)=>`<svg viewBox="0 0 62 40" aria-hidden="true"${bake?' class="bake"':''}>${bake?'<ellipse class="heat" cx="29" cy="37" rx="25" ry="5" fill="#ffb14a"/><g stroke="#c9a27a" stroke-width="2" fill="none" stroke-linecap="round"><path class="st" d="M17 3q-3-3 0-6t0-6"/><path class="st" d="M28 1q-3-3 0-6t0-6"/><path class="st" d="M39 4q-3-3 0-6t0-6"/></g>':''}<g class="body"><path class="skin" d="M3 20C8 7 22 3 33 6c6 1.7 10 5 13 9l11-9c2-1.5 3 0 2.5 2L56 20l3.5 12c.500 2-.500 3.5-2.5 2l-11-9c-3 4-7 7.3-13 9C22 37 8 33 3 20Z" fill="${on?'#e08a35':'none'}" stroke="${on?'#a9520f':'#aeb9c9'}" stroke-width="2" ${on?'':'stroke-dasharray="4 4"'}/>${on?'<circle cx="15" cy="17" r="2.6" fill="#3b1a06"/><path class="mark" d="M26 13q4 7 0 14M34 13q4 7 0 14" stroke="#a9520f" stroke-width="2.4" fill="none" stroke-linecap="round"/>':'<path d="M25.5 17a4 4 0 1 1 5.6 3.600c-1.2.600-1.6 1.2-1.6 2.400M29.5 27v.100" stroke="#8d9ab0" stroke-width="2.6" fill="none" stroke-linecap="round"/>'}</g></svg>`;
 const badge=x=>`<span class="badge ${x.status=='예정'?'w':''}">${esc(x.status)}</span>`;
 $('prog').textContent=`게임 ${D.now}/${D.games.length}`;
-$('fish').innerHTML=D.games.map(x=>fish(x.status!='예정')).join('');
+$('fish').innerHTML=D.games.map(x=>fish(x.status!='예정',x.status=='개발 중')).join('');
 $('state').textContent=g.status=='개발 중'?`${g.no}번째 게임을 만들고 있어요`.replace('1번째','첫 번째'):`${g.no}번째 게임이 나왔어요`.replace('1번째','첫 번째');
 all('[data-play]').forEach(a=>{a.href=g.play||D.instagram;a.target='_blank';a.rel='noopener';a.textContent=open(g)?'지금 플레이하기':'인스타그램에서 출시 소식 보기'});
 all('[data-hint]').forEach(p=>p.textContent=open(g)?'로블록스에서 바로 열려요':'게임은 아직 출시 준비 중이에요');
