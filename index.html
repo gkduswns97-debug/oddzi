@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>ODDZIㅣ우당탕탕 로블록스</title>
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="canonical" href="https://oddzi.co.kr/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://oddzi.co.kr/"><meta property="og:title" content="ODDZIㅣ우당탕탕 로블록스"><meta property="og:description" content="코딩 알못이 AI랑 로블록스 게임 5개를 굽는 중"><meta property="og:image" content="https://oddzi.co.kr/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="코딩 알못이 AI랑 로블록스 게임 5개를 굽는 중">
+<link rel="preload" as="image" href="img/boss.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/game01-cover.webp">
+<link rel="preload" as="font" type="font/woff2" href="font/Paperlogy-8ExtraBold.woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+/* 글씨체: 페이퍼로지(제목), 프리텐다드(본문). 둘 다 SIL OFL */
+@font-face{font-family:Paperlogy;src:url(font/Paperlogy-8ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--ink:#0f172a;--soft:#536179;--yel:#ffc414;--ora:#d9540b;--cream:#fff7e0;--line:#eceff4}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-padding-top:76px}
+body{color-scheme:only light;background:#fff;color:var(--ink);font:500 16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+img,svg{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3,.btn,.names button,.no{font-family:Paperlogy,"Pretendard Variable",sans-serif;font-weight:800;letter-spacing:-.03em}
+h1{font-size:clamp(39px,11.2vw,76px);line-height:1.24}
+h2{font-size:clamp(29px,7.6vw,46px);line-height:1.28}
+h3{font-size:22px;line-height:1.35}
+.in{width:min(1080px,100% - 40px);margin-inline:auto}
+section{padding:64px 0}
+.lead{color:var(--soft);font-size:17px;margin-top:12px}
+mark{color:var(--ora);background:linear-gradient(transparent 66%,#ffdc6b 66%,#ffdc6b 94%,transparent 94%)}
+.btn{text-align:center;display:flex;align-items:center;justify-content:center;gap:10px;min-height:66px;padding:12px 24px;border-radius:20px;background:var(--yel);font-size:21px;box-shadow:0 10px 24px #ffb80055;transition:transform .15s}
+.btn{animation:breathe 3s ease-in-out infinite}.btn:active{animation:none;transform:scale(.97)}
+@keyframes breathe{50%{transform:scale(1.025)}}
+.hint{color:var(--soft);font-size:14px;text-align:center;margin-top:10px}
+.badge{display:inline-block;font-size:14px;font-weight:700;border-radius:99px;padding:4px 12px;background:#dcf7ec;color:#08694a;margin-right:6px}
+.badge.v{background:#fff0bf;color:#7a4a00}.badge.w{background:#e9edf3;color:#46536a}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+header .in{height:60px;display:flex;align-items:center;justify-content:space-between}
+.me{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;min-height:44px}.me img{width:34px;height:34px;border-radius:50%}
+.prog{font-size:14px;font-weight:700;background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px}
+.hero{background:linear-gradient(var(--cream),#fff);padding:30px 0 44px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) 37%;align-items:center}
+.sub{font-weight:600;color:var(--soft);margin-bottom:8px}
+.boss{width:100%;height:auto;max-width:330px;justify-self:end}
+.act{grid-column:1/-1;margin-top:26px}
+.fish{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;max-width:440px}
+.fish+p{font-size:15px;font-weight:600;color:var(--soft);margin:8px 0 20px}
+#game{padding-top:20px}
+.cover,.rules img,.shelf img{background:linear-gradient(#2f2f7d,#7a4a9c 45%,#1668a8 60%,#0f5c9c)}
+.cover{border-radius:26px;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.note{font-size:13px;color:var(--soft);margin-top:8px}
+.tag{margin:22px 0 12px}
+.rules{display:grid;gap:18px;margin:36px 0}
+.rules article{border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 10px 34px #0f172a1c}
+.rules img{width:100%;aspect-ratio:25/18;object-fit:cover}.rules div{padding:18px 22px 22px}.rules p{color:var(--soft);margin-top:4px}
+.play{margin:0 0 24px}
+#vote{background:var(--cream)}
+.names{display:grid;gap:12px;margin-top:26px}
+.names button{min-height:72px;border:2px solid transparent;border-radius:20px;background:#fff;font-size:23px;box-shadow:0 6px 20px #7a4a0014}
+.names button[aria-pressed=true]{border-color:var(--ora);color:var(--ora)}
+.say{margin-top:20px;background:#fff;border-radius:22px;padding:22px}.say p{font-size:17px;font-weight:600;margin-bottom:16px}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.shelf article{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 8px 26px #0f172a17;display:flex;flex-direction:column}
+.shelf .on{grid-column:1/-1}
+.shelf img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.slot{background:#20253a;aspect-ratio:16/11;display:grid;place-items:center}.slot svg{width:62%}
+.shelf .t{padding:14px 16px 18px;flex:1}.shelf .no{font-size:15px;color:var(--soft);display:block;margin-bottom:6px}
+.shelf h3{font-size:18px;margin-bottom:9px}.shelf .on h3{font-size:22px}.shelf .btn{margin-top:14px;min-height:54px;font-size:18px;box-shadow:none}
+#how{background:var(--ink);color:#fff}
+.steps{display:grid;gap:14px;margin-top:26px}
+.steps article{display:grid;grid-template-columns:78px minmax(0,1fr);gap:18px;align-items:center;background:#1d2840;border-radius:24px;padding:18px 20px}
+.steps img{height:94px;width:78px;object-fit:contain}
+.news{list-style:none;padding:0;margin-top:18px}
+.news a,.news div{display:grid;gap:2px;padding:18px 28px 18px 0;border-bottom:1px solid var(--line);position:relative;font-weight:600;font-size:17px}
+.news a::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border:solid #8a97ab;border-width:2.5px 2.5px 0 0;transform:translateY(-50%) rotate(45deg)}
+.news time{font-size:14px;color:var(--soft)}
+#follow{background:var(--yel);padding-bottom:0;text-align:center}
+#follow .btn{background:var(--ink);color:#fff;box-shadow:none;max-width:440px;margin:26px auto 0}
+#follow img{width:210px;margin:34px auto 0;clip-path:inset(0 0 22% 0);margin-bottom:-62px}
+footer{background:var(--ink);color:#fff;text-align:center;padding:26px 20px;font-weight:700;position:relative}
+[hidden]{display:none!important}
+@media(min-width:760px){
+ section{padding:92px 0}.hero{padding:56px 0 70px}.hero .in{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:40px}
+ .hero .t{align-self:end}.boss{grid-row:1/3;grid-column:2;align-self:center}.act{grid-column:1;align-self:start}.hint{text-align:left}
+ #game{padding-top:30px}.top{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+ .rules,.names,.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.play{display:grid;grid-template-columns:1fr}
+ .cover.real{aspect-ratio:2.1}.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}.shelf .on{display:grid;grid-template-columns:1.2fr 1fr;align-items:center}.shelf .on .t{padding:30px}
+ .steps article{grid-template-columns:1fr;padding:26px}.steps img{height:130px;width:auto}.big{max-width:440px;margin-inline:auto}
+}
+/* 휴대폰: 내려오면 아래에서 위로 나타남 */
+@media(max-width:759px){.up{opacity:0;transform:translateY(36px);transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,.7,.2,1)}.up.in-view{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.up{opacity:1!important;transform:none!important}}
+</style></head><body>
+<header><div class="in"><a class="me" href="#top"><img src="img/icon.webp" alt="">ODDZI</a><span class="prog" id="prog"></span></div></header>
+<main id="top">
+<section class="hero"><div class="in">
+ <div class="t"><p class="sub">코딩 알못이 AI랑</p><h1>로블록스<br>게임 <mark>5개</mark><br>굽는 중</h1></div>
+ <img class="boss" width="609" height="833" fetchpriority="high" src="img/boss.webp" alt="손을 흔드는 붕어빵 사장">
+ <div class="act"><div class="fish" id="fish"></div><p id="state"></p><a class="btn" data-play data-track="play-hero"></a><p class="hint" data-hint></p></div>
+</div></section>
+
+<section id="game"><div class="in">
+ <div class="top"><div><img class="cover" id="cover" src="img/game01-cover.webp" width="1200" height="675" alt="바다 위 가게 두 채 사이로 폭탄이 날아가는 그림"><p class="note">게임을 바탕으로 만든 그림이에요</p></div>
+ <div><p class="tag" id="tags"></p><h2 id="gt">바다 위에서<br>내 가게를 키우는 게임</h2>
+ <p class="lead">옆집에 폭탄을 던지고, 욕심내서 쌓으면 내 가게가 먼저 가라앉아요.</p></div></div>
+ <div class="rules">
+  <article><img src="img/rule1.webp" alt="상자를 든 사람과 가게" loading="lazy"><div><h3>상자를 주워 가게를 키운다</h3><p>물건을 쌓아 두면 돈이 들어와요.</p></div></article>
+  <article><img src="img/rule2.webp" alt="옆 가게로 날아가는 폭탄" loading="lazy"><div><h3>옆집이 잘되면 폭탄을 던진다</h3><p>폭탄이 터지면 물건이 날아가요.</p></div></article>
+  <article><img src="img/rule3.webp" alt="기울어져 가라앉는 가게와 쏟아지는 동전" loading="lazy"><div><h3>너무 쌓으면 내 가게가 가라앉는다</h3><p>무거워지기 전에 멈출 수 있을까요?</p></div></article>
+ </div>
+ <div class="play"><img class="cover real" src="img/game01-play.webp" alt="실제 게임 화면: 밤바다 위 나무 무대와 가게들" loading="lazy"><p class="note">실제 게임 화면이에요. 만드는 중이라 달라질 수 있어요.</p></div>
+ <a class="btn big" data-play data-track="play-game01"></a><p class="hint" data-hint style="text-align:center"></p>
+</div></section>
+
+<section id="vote"><div class="in"><h2>이 게임,<br>이름을 추천해 주세요</h2><p class="lead">지금 후보는 세 개예요. 의견은 인스타그램 댓글로 받고 있어요.</p>
+ <div class="names" id="names"></div>
+ <div class="say" id="say" hidden aria-live="polite"><p id="pick"></p><a class="btn" id="voteLink" data-track="vote-instagram" target="_blank" rel="noopener">인스타그램에서 댓글 달기</a></div>
+</div></section>
+
+<section><div class="in"><h2>게임 진열대</h2><p class="lead">하나씩 구워서 다섯 칸을 채울 거예요.</p><div class="shelf" id="shelf"></div></div></section>
+
+<section id="how"><div class="in"><h2>이렇게 만들어요</h2><div class="steps">
+ <article><img src="img/boss.webp" alt="" loading="lazy"><h3>코딩을<br>모른다</h3></article>
+ <article><img src="img/boss-sure.webp" alt="" loading="lazy"><h3>AI를 직원처럼<br>부려 만든다</h3></article>
+ <article><img src="img/boss-oops.webp" alt="" loading="lazy"><h3>망하고, 고치고,<br>전부 공개한다</h3></article>
+</div></div></section>
+
+<section><div class="in"><h2>최근 소식</h2><ul class="news" id="news"></ul></div></section>
+
+<section id="follow"><div class="in"><h2>다음 게임이 구워지는 과정,<br>인스타그램에서 보세요</h2><a class="btn" data-insta data-track="follow" target="_blank" rel="noopener">@oddzi_blox 팔로우하기</a><img src="img/boss-yay.webp" alt="두 손을 든 붕어빵 사장" loading="lazy"></div></section>
+</main>
+<footer>No rules, just create!</footer>
+<script src="data.js"></script>
+<script>{
+const D=window.ODDZI,$=i=>document.getElementById(i),all=s=>document.querySelectorAll(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const g=D.games[D.now-1],open=x=>!!x.play;
+const fish=on=>`<svg viewBox="0 0 62 40" aria-hidden="true"><path d="M3 20C8 7 22 3 33 6c6 1.7 10 5 13 9l11-9c2-1.5 3 0 2.5 2L56 20l3.5 12c.500 2-.500 3.5-2.5 2l-11-9c-3 4-7 7.3-13 9C22 37 8 33 3 20Z" fill="${on?'#e08a35':'none'}" stroke="${on?'#a9520f':'#aeb9c9'}" stroke-width="2" ${on?'':'stroke-dasharray="4 4"'}/>${on?'<circle cx="15" cy="17" r="2.6" fill="#3b1a06"/><path d="M26 13q4 7 0 14M34 13q4 7 0 14" stroke="#a9520f" stroke-width="2.4" fill="none" stroke-linecap="round"/>':'<path d="M25.5 17a4 4 0 1 1 5.6 3.600c-1.2.600-1.6 1.2-1.6 2.400M29.5 27v.100" stroke="#8d9ab0" stroke-width="2.6" fill="none" stroke-linecap="round"/>'}</svg>`;
+const badge=x=>`<span class="badge ${x.status=='예정'?'w':''}">${esc(x.status)}</span>`;
+$('prog').textContent=`게임 ${D.now}/${D.games.length}`;
+$('fish').innerHTML=D.games.map(x=>fish(x.status!='예정')).join('');
+$('state').textContent=g.status=='개발 중'?`${g.no}번째 게임을 만들고 있어요`.replace('1번째','첫 번째'):`${g.no}번째 게임이 나왔어요`.replace('1번째','첫 번째');
+all('[data-play]').forEach(a=>{a.href=g.play||D.instagram;a.target='_blank';a.rel='noopener';a.textContent=open(g)?'지금 플레이하기':'인스타그램에서 출시 소식 보기'});
+all('[data-hint]').forEach(p=>p.textContent=open(g)?'로블록스에서 바로 열려요':'게임은 아직 출시 준비 중이에요');
+all('[data-insta]').forEach(a=>a.href=D.instagram);
+if($('cover').getAttribute('src')!=g.cover)$('cover').src=g.cover;if(g.title)$('gt').textContent=g.title;
+$('tags').innerHTML=badge(g)+(D.names.length?'<span class="badge v">이름 고르는 중</span>':'');
+$('vote').hidden=!D.names.length;$('voteLink').href=D.votePost||D.instagram;
+$('names').innerHTML=D.names.map(n=>`<button type="button" aria-pressed="false" data-track="name-${esc(n)}">${esc(n)}</button>`).join('');
+all('#names button').forEach(b=>b.addEventListener('click',()=>{all('#names button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('pick').textContent=`"${b.textContent}"이 좋다면 인스타그램 댓글에 이 이름을 적어 주세요. 이 페이지에는 저장되지 않아요.`;$('say').hidden=false;$('say').scrollIntoView({block:'nearest'})}));
+$('shelf').innerHTML=D.games.map(x=>{const on=x.status!='예정';return `<article class="${on?'on':''}">${on?`<img src="${esc(x.cover)}" alt="" loading="lazy">`:`<div class="slot">${fish(0)}</div>`}<div class="t"><span class="no">게임 ${String(x.no).padStart(2,'0')}</span><h3>${esc(x.title||(on?x.line:'다음에 구울 게임'))}</h3>${badge(x)}${on?`<a class="btn" data-track="play-card${x.no}" target="_blank" rel="noopener" href="${esc(x.play||D.instagram)}">${open(x)?'플레이하기':'출시 소식 보기'}</a>`:''}</div></article>`}).join('');
+$('news').innerHTML=D.news.map(n=>{const t=`<time>${esc(n.date)}</time>${esc(n.text)}`;return `<li>${n.post?`<a data-track="news" target="_blank" rel="noopener" href="${esc(n.post)}">${t}</a>`:`<div>${t}</div>`}</li>`}).join('');
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in-view');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ all('section:not(.hero) h2,section:not(.hero) .lead,.rules article,.play,#names,.shelf article,.steps article,.news li,#follow img').forEach(e=>{e.classList.add('up');io.observe(e)});
+}
+}</script>
+</body></html>
