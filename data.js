@@ -5,18 +5,20 @@ window.ODDZI = {
   instagram: "https://www.instagram.com/oddzi_blox/",
   now: 1, // 지금 만들거나 가장 최근에 나온 게임 번호
   games: [
-    { no: 1, title: "", status: "개발 중", line: "바다 위에서 내 가게를 키우는 게임", cover: "img/game01-cover.webp", play: "", date: "", post: "" },
+    { no: 1, title: "야시장 생존기", status: "출시", line: "바다 위에서 내 가게를 키우는 게임", cover: "img/game01-main.webp", play: "https://www.roblox.com/games/83161400401360", date: "12월 31일", post: "" },
     { no: 2, title: "", status: "예정", line: "", cover: "", play: "", date: "", post: "" },
     { no: 3, title: "", status: "예정", line: "", cover: "", play: "", date: "", post: "" },
     { no: 4, title: "", status: "예정", line: "", cover: "", play: "", date: "", post: "" },
     { no: 5, title: "", status: "예정", line: "", cover: "", play: "", date: "", post: "" }
   ],
+  // 플레이 버튼 아래 안내. 어린 나이도 할 수 있게 되면 고칩니다.
+  playNote: "지금은 나이 확인을 한 16세 이상만 할 수 있어요",
   // 이름이 정해지면 names를 []로 비우고 위 title에 이름을 넣습니다.
-  names: ["욕심상점", "옆집에 폭탄", "가라앉는 야시장"],
+  names: [],
   votePost: "", // 이름 추천을 받는 게시물 주소. 비어 있으면 프로필로 연결됩니다.
-  // post: 관련 릴스 주소. 비어 있으면 링크 없이 글만 보입니다.
+  // post: 관련 릴스나 게임 주소. 비어 있으면 링크 없이 글만 보입니다.
   news: [
-    { date: "12월 30일", text: "첫 게임 이름 후보 3개를 골랐어요", post: "" },
+    { date: "12월 31일", text: "첫 게임 '야시장 생존기'가 나왔어요", post: "https://www.roblox.com/games/83161400401360" },
     { date: "12월 30일", text: "가게를 5단계까지 키울 수 있게 됐어요", post: "" },
     { date: "12월 29일", text: "바다 위 가게 맵을 새로 만들었어요", post: "" }
   ]
