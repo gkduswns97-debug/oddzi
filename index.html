@@ -67,6 +67,10 @@ header .in{height:60px;display:flex;align-items:center;justify-content:space-bet
 .rules img{width:100%;aspect-ratio:25/18;object-fit:cover}.rules div{padding:18px 22px 22px}.rules p{color:var(--soft);margin-top:4px}
 .play{margin:0 0 24px}
 #vote{background:var(--cream)}
+.evh{font-size:26px;margin:44px 0 16px}
+.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.events article{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 26px #0f172a17;padding-bottom:16px}
+.events img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;background:#2a6be6}.events h4{font-family:Paperlogy,"Pretendard Variable",sans-serif;font-weight:800;letter-spacing:-.03em;font-size:19px;margin:13px 14px 3px}.events p{font-size:15px;line-height:1.45;color:var(--soft);margin:0 14px;word-break:keep-all}
+.two{display:grid;gap:18px;margin-top:40px}.two figure{margin:0}.two img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:24px;background:#1236b8}.two figcaption{font-weight:700;font-size:16px;margin-top:10px}
 .names{display:grid;gap:12px;margin-top:26px}
 .names button{min-height:72px;border:2px solid transparent;border-radius:20px;background:#fff;font-size:23px;box-shadow:0 6px 20px #7a4a0014}
 .names button[aria-pressed=true]{border-color:var(--ora);color:var(--ora)}
@@ -95,7 +99,7 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:26px 20px;font
  section{padding:92px 0}.hero{padding:56px 0 70px}.hero .in{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:40px}
  .hero .t{align-self:end}.boss{grid-row:1/3;grid-column:2;align-self:center}.act{grid-column:1;align-self:start}.hint{text-align:left}
  #game{padding-top:30px}.top{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
- .rules,.names,.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.play{display:grid;grid-template-columns:1fr}
+ .rules,.names,.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.play{display:grid;grid-template-columns:1fr}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.events{grid-template-columns:repeat(4,minmax(0,1fr))}.evh{font-size:32px;margin-top:60px}
  .cover.real{aspect-ratio:2.1}.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}.shelf .on{display:grid;grid-template-columns:1.2fr 1fr;align-items:center}.shelf .on .t{padding:30px}
  .steps article{grid-template-columns:1fr;padding:26px}.steps img{height:130px;width:auto}.big{max-width:440px;margin-inline:auto}
 }
@@ -114,13 +118,23 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:26px 20px;font
 <section id="game"><div class="in">
  <div class="top"><div><img class="cover" id="cover" src="img/game01-main.webp" width="1200" height="675" alt="물건을 잔뜩 쌓았다가 가게와 함께 물에 빠지는 그림"><p class="note">게임을 바탕으로 만든 그림이에요</p></div>
  <div><p class="tag" id="tags"></p><h2 id="gt">야시장 생존기</h2>
- <p class="lead">바다 위에서 내 가게를 키우는 게임이에요. 쌓을수록 돈을 벌지만, 욕심내면 가게가 가라앉아요.</p></div></div>
+ <p class="lead">바다 위에서 내 가게를 키우는 게임이에요. 최대 8명이 서로 던지고, 뺏고, 버텨요.</p></div></div>
  <div class="rules">
-  <article><img src="img/rule1.webp" alt="상자를 든 사람과 가게" loading="lazy"><div><h3>상자를 주워 가게를 키운다</h3><p>물건을 쌓아 두면 돈이 들어와요.</p></div></article>
-  <article><img src="img/rule2.webp" alt="옆 가게로 날아가는 폭탄" loading="lazy"><div><h3>옆집이 잘되면 폭탄을 던진다</h3><p>폭탄이 터지면 물건이 날아가요.</p></div></article>
-  <article><img src="img/rule3.webp" alt="기울어져 가라앉는 가게와 쏟아지는 동전" loading="lazy"><div><h3>너무 쌓으면 내 가게가 가라앉는다</h3><p>무거워지기 전에 멈출 수 있을까요?</p></div></article>
+  <article><img src="img/how-1.webp" alt="물음표 상자를 번쩍 들고 가게로 온 사람" loading="lazy"><div><h3>상자를 주워 가게를 키운다</h3><p>쌓아 둔 물건이 1초마다 돈을 벌어요.</p></div></article>
+  <article><img src="img/how-2.webp" alt="물건을 너무 쌓아 물에 가라앉는 가게" loading="lazy"><div><h3>욕심내면 가게가 가라앉는다</h3><p>무거워지기 전에 멈출 수 있을까요?</p></div></article>
+  <article><img src="img/how-3.webp" alt="왕관을 쓴 사람에게 사방에서 물건이 날아오는 모습" loading="lazy"><div><h3>1등이 되면 모두가 노린다</h3><p>버티면 보너스, 가라앉히면 현상금!</p></div></article>
  </div>
- <div class="play"><img class="cover real" src="img/game01-play.webp" alt="실제 게임 화면: 밤바다 위 나무 무대와 가게들" loading="lazy"><p class="note">실제 게임 화면이에요. 업데이트하면서 달라질 수 있어요.</p></div>
+ <h3 class="evh">밤마다 다른 일이 벌어져요</h3>
+ <div class="events">
+  <article><img src="img/event-gold.webp" alt="바다 위로 내려오는 황금 상자" loading="lazy"><h4>황금 상자</h4><p>하나뿐인 보물을 먼저 차지해요</p></article>
+  <article><img src="img/event-bomb.webp" alt="커다란 폭탄을 들고 놀란 사람" loading="lazy"><h4>왕폭탄 돌리기</h4><p>터지기 전에 옆집으로 넘겨요</p></article>
+  <article><img src="img/event-wave.webp" alt="높은 파도에 기울어진 가게" loading="lazy"><h4>높은 파도</h4><p>무거운 물건, 버릴까 버틸까?</p></article>
+  <article><img src="img/event-moon.webp" alt="큰 달 앞에서 높이 뛰어오른 사람" loading="lazy"><h4>달빛 밤</h4><p>높이 뛰고 멀리 던져요</p></article>
+ </div>
+ <div class="play two">
+  <figure><img src="img/play-hunt.webp" alt="실제 게임 화면: 현상금이 걸린 내 가게가 가라앉기 직전" loading="lazy"><figcaption>1등 가게에는 현상금이 걸려요</figcaption></figure>
+  <figure><img src="img/play-first.webp" alt="실제 게임 화면: 전체 1등 깃발과 왕관이 달린 가게" loading="lazy"><figcaption>이번 주 전체 1등은 깃발을 달아요</figcaption></figure>
+ </div><p class="note" style="margin-bottom:30px">실제 게임 화면이에요. 앞으로 달라질 수 있어요.</p>
  <a class="btn big" data-play data-track="play-game01"></a><p class="hint" data-hint style="text-align:center"></p>
 </div></section>
 
@@ -164,7 +178,7 @@ $('shelf').innerHTML=D.games.map(x=>{const on=x.status!='예정';return `<articl
 $('news').innerHTML=D.news.map(n=>{const t=`<time>${esc(n.date)}</time>${esc(n.text)}`;return `<li>${n.post?`<a data-track="news" target="_blank" rel="noopener" href="${esc(n.post)}">${t}</a>`:`<div>${t}</div>`}</li>`}).join('');
 if('IntersectionObserver' in window){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in-view');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
- all('section:not(.hero) h2,section:not(.hero) .lead,.rules article,.play,#names,.shelf article,.steps article,.news li,#follow img').forEach(e=>{e.classList.add('up');io.observe(e)});
+ all('section:not(.hero) h2,section:not(.hero) .lead,.rules article,.evh,.events article,.two figure,#names,.shelf article,.steps article,.news li,#follow img').forEach(e=>{e.classList.add('up');io.observe(e)});
 }
 }</script>
 </body></html>
